@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zahra's Palette</title>
+
+<!-- Fonts + Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Inter&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+  html{
+  scroll-behavior:smooth;
+}
+  :root {
+  --color-primary-dark: #2B2A35;
+  --color-beige: #F5F1EB;
+  --color-coral: #E9967A;
+  --color-emerald: #4C9A72;
+  --color-gold: #D4AF7F;
+  --color-text-main: #1D1B20;
+  --color-text-secondary: #6F6C71;
+  --color-hover: #C67B5C;
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+  --font-caption: 'Lora', serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--color-primary-dark);
+  margin: 0.5rem 0;
+}
+
+/* ===== RESET ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter;background:#fff}
+
+/* ===== HEADER ===== */
+.header{
+ position:sticky;top:0;z-index:1000;background:white;border-bottom:1px solid #eee;
+}
+.header-inner{
+ max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:18px 20px;
+}
+.logo{font-family:"Playfair Display";font-size:24px;font-weight:bold}
+.nav{display:flex;gap:25px;align-items:center}
+.nav a{text-decoration:none;color:#222;font-size:14px;position:relative}
+.nav a:after{content:"";height:1px;width:0;background:#000;position:absolute;bottom:-3px;left:0;transition:.3s}
+.nav a:hover:after{width:100%}
+
+/* .product-card .btn {
+  display: inline-block;
+  margin-top: 1rem;
+  background: var(--color-dark);
+  color: white;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.product-card .btn:hover {
+  background: var(--color-hover);
+} */
+
+/* ===== DROPDOWN ===== */
+.dropdown{position:relative}
+.mega{
+ position:absolute;top:30px;left:0;background:white;width:220px;padding:15px;display:none;border:1px solid #eee;
+}
+.dropdown:hover .mega{display:block}
+.mega a{display:block;margin:8px 0;color:#222;text-decoration:none}
+
+/* ===== HAMBURGER ===== */
+.hamburger{display:none;cursor:pointer;font-size:20px}
+
+/* ===== HERO ===== */
+.hero{height:420px;background:#fef3e7;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero h1{font-family:"Playfair Display";font-size:40px;margin-bottom:15px}
+/* .hero button{background:black;color:white;border:none;padding:12px 30px;cursor:pointer;font-size:16px} */
+.hero-btn{
+  display:inline-block;
+  background:black;
+  color:white;
+  padding:12px 30px;
+  font-size:16px;
+  text-decoration:none;
+  border-radius:4px;
+  transition:.3s;
+}
+.hero-btn:hover{
+  background:#c9a87c;
+  transform:scale(1.05);
+}
+
+
+/* ===== COLLECTION ===== */
+.collection{max-width:1200px;margin:auto;padding:60px 20px}
+.collection h2{text-align:center;margin-bottom:40px;font-family:"Playfair Display"}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.card{cursor:pointer;background:white;overflow:hidden;transition:.3s}
+.card img{width:100%;transition:.4s}
+.card:hover img{transform:scale(1.05)}
+.card h4{margin-top:10px;font-size:14px;text-align:center}
+
+/* COLLECTION + SIDEBAR */
+/* .collection-container{
+  display:flex;
+  gap:20px;
+} */
+
+.sidebar{
+  width:220px;
+  background:#f9f9f9;
+  padding:15px;
+  border-radius:5px;
+  border:1px solid #eee;
+  flex-shrink:0;
+}
+
+.filter-section{
+  margin-bottom:20px;
+}
+
+.filter-section h4{
+  font-family:"Playfair Display";
+  font-size:16px;
+  margin-bottom:10px;
+}
+
+.filter-section label{
+  font-size:14px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .collection-container{flex-direction:column}
+  .sidebar{width:100%}
+}
+/* ===== FLOATING ===== */
+.float{position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:10px}
+.float a{width:50px;height:50px;border-radius:50%;background:black;color:white;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px}
+
+/* ===== FOOTER ===== */
+.footer{margin-top:80px;background:#f7f7f7;padding:50px 20px}
+.footer-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;font-size:14px}
+
+/* ===== MOBILE ===== */
+@media(max-width:900px){
+ .nav{display:none}
+ .hamburger{display:block}
+ .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr}
+}
+
+/* ===== MEGA MENU STYLING ===== */
+.mega{
+  display:none;
+  position:absolute;
+  top:35px;
+  left:0;
+  background:white;
+  padding:20px;
+  border:1px solid #eee;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:15px;
+  z-index:100;
+}
+
+.mega-item{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+
+.mega-item img{
+  width:100px;
+  height:120px;
+  object-fit:cover;
+  border-radius:5px;
+  transition:.3s;
+}
+
+.mega-item a{
+  margin-top:8px;
+  font-size:14px;
+  text-decoration:none;
+  color:#222;
+  transition:.3s;
+}
+
+.mega-item:hover img{transform:scale(1.05)}
+.mega-item:hover a{color:#c9a87c}
+
+.mega{
+  display:none;
+  position:absolute;
+  top:35px;
+  left:0;
+  background:white;
+  padding:20px;
+  border:1px solid #eee;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:15px;
+  z-index:100;
+}
+
+/* Optional hover effect on images */
+.mega-item img{
+  width:100px;
+  height:120px;
+  object-fit:cover;
+  border-radius:5px;
+  transition:.3s;
+}
+.mega-item:hover img{transform:scale(1.05)}
+.mega-item a{margin-top:8px;text-decoration:none;color:#222;transition:.3s}
+.mega-item:hover a{color:#c9a87c;}
+/* CARD OVERLAY */
+.card{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  background:white;
+  transition:.3s;
+}
+
+.card img{width:100%;transition:.4s}
+
+.card:hover img{transform:scale(1.05)}
+
+.overlay-buttons{
+  position:absolute;
+  top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:10px;
+  opacity:0;
+  transition:.3s;
+}
+
+.card:hover .overlay-buttons{
+  opacity:1;
+}
+
+.overlay-buttons button{
+  padding:10px 15px;
+  border:none;
+  background:white;color:black;
+  cursor:pointer;
+  font-weight:bold;
+  transition:.3s;
+}
+
+.overlay-buttons button:hover{
+  background:#c9a87c;
+  color:white;
+}
+/* PRODUCT DETAIL */
+.product-container{
+ display:flex;gap:40px;max-width:1200px;margin:auto;padding:60px 20px;
+ flex-wrap:wrap;
+}
+
+.product-images{
+ flex:1;
+}
+.product-images .main-img{
+ width:100%;
+ border-radius:5px;
+ margin-bottom:15px;
+}
+
+.thumbs{
+ display:flex;gap:10px;
+}
+.thumbs img{
+ width:80px;
+ height:100px;
+ object-fit:cover;
+ cursor:pointer;
+ border:2px solid transparent;
+ transition:.3s;
+}
+.thumbs img:hover{border-color:#c9a87c}
+
+.product-info{
+ flex:1;
+ min-width:250px;
+}
+.product-info h2{font-family:"Playfair Display";font-size:28px;margin-bottom:10px}
+.product-info .price{font-size:20px;color:#c9a87c;margin-bottom:15px}
+
+.product-info select{
+ padding:8px;margin-bottom:15px;font-size:14px
+}
+.product-info .buttons button{
+ padding:12px 20px;margin-right:10px;border:none;cursor:pointer;
+ font-weight:bold;
+}
+.add-cart{background:black;color:white}
+.add-cart:hover{background:#c9a87c;color:white}
+.whatsapp{background:#25d366;color:white}
+.whatsapp:hover{opacity:.9}
+
+/* ACCORDION */
+.accordion-section .acc-header{
+ padding:10px 0;font-weight:bold;cursor:pointer;border-top:1px solid #eee
+}
+.acc-content{padding:8px 0;display:none;border-bottom:1px solid #eee}
+/* ===== MOBILE DRAWER ===== */
+.overlay{
+ position:fixed;inset:0;background:rgba(0,0,0,0.3);
+ opacity:0;visibility:hidden;transition:.3s;z-index:999
+}
+.overlay.show{opacity:1;visibility:visible}
+
+.mobile-drawer{
+ position:fixed;top:0;left:-300px;width:300px;height:100%;
+ background:white;z-index:1000;padding:20px;transition:.35s cubic-bezier(.77,0,.18,1);
+ display:flex;flex-direction:column;
+}
+.mobile-drawer.open{left:0}
+.drawer-top{display:flex;justify-content:space-between;font-family:"Playfair Display";font-size:20px;margin-bottom:20px}
+.mobile-drawer a{display:block;margin:12px 0;text-decoration:none;color:#222;font-size:15px}
+.drawer-acc{margin:12px 0;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.drawer-panel{display:none;padding-left:10px}
+.drawer-panel a{margin:8px 0;font-size:14px}
+
+.float a{
+  width:50px;
+  height:50px;
+  border-radius:50%;
+  background:black;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  font-size:20px;
+  transition:.3s;
+}
+.float a:hover{
+  background:#c9a87c;
+  transform:scale(1.1);
+}
+
+/* Optional: Cart Sidebar */
+#cartSidebar{
+  position:fixed;
+  right:0;
+  top:0;
+  width:300px;
+  height:100%;
+  background:white;
+  border-left:1px solid #eee;
+  padding:20px;
+  box-shadow:-5px 0 20px rgba(0,0,0,0.1);
+  transform:translateX(100%);
+  transition:transform .3s;
+  z-index:1000;
+}
+#cartSidebar.open{
+  transform:translateX(0);
+}
+#cartSidebar h3{
+  margin-bottom:15px;
+}
+#cartSidebar ul{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+#cartSidebar li{
+  padding:8px 0;
+  border-bottom:1px solid #eee;
+}
+#cartSidebar .closeCart{
+  cursor:pointer;
+  color:#c9a87c;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+/* CART SIDEBAR */
+.cart-overlay{
+  position:fixed; inset:0;
+  background:rgba(0,0,0,0.4);
+  opacity:0; visibility:hidden; transition:.3s;
+  z-index:998;
+}
+.cart-overlay.show{opacity:1;visibility:visible}
+
+.sidebar-cart{
+  position:fixed; right:-400px; top:0;
+  width:380px; height:100%;
+  background:#fff; padding:20px;
+  box-shadow:-5px 0 20px rgba(0,0,0,0.1);
+  transition:.35s; z-index:999;
+}
+.sidebar-cart.open{right:0}
+
+.cart-header{
+  display:flex; justify-content:space-between;
+  align-items:center; padding-bottom:10px;
+  border-bottom:1px solid #eee;
+}
+.cart-header h3{font-size:18px;font-weight:bold}
+
+#cartItemsList{
+  list-style:none; padding:0; margin:15px 0;
+  max-height:400px; overflow-y:auto;
+}
+#cartItemsList li{
+  display:flex;justify-content:space-between;
+  align-items:center; margin-bottom:12px;
+}
+#cartItemsList li img{
+  width:50px; height:60px; object-fit:cover; border-radius:4px;
+}
+.cart-footer{
+  border-top:1px solid #eee; padding-top:15px;
+}
+.cart-footer p{font-size:16px;font-weight:bold}
+.btn{
+  display:block; text-align:center;
+  margin:8px 0;
+  padding:10px; background:#000;
+  color:#fff; text-decoration:none;
+  border-radius:4px;
+  transition:.3s;
+}
+.btn:hover{background:#c9a87c;}
+
+
+/* FLOATING BUTTONS */
+.float a{
+  width:50px; height:50px; background:black; color:white;
+  border-radius:50%; display:flex; align-items:center;
+  justify-content:center; text-decoration:none;
+  font-size:20px; margin:8px 0; transition:.3s;
+}
+.float a:hover{
+  background:#c9a87c; transform:scale(1.15);
+}
+
+/* CART OVERLAY */
+.cart-overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,0.4);
+  opacity:0; visibility:hidden; transition:.3s; z-index:998;
+}
+.cart-overlay.show{opacity:1; visibility:visible}
+
+/* SIDEBAR */
+.sidebar-cart{
+  position:fixed; top:0; right:-410px;
+  width:380px; height:100%;
+  background:#fff; padding:20px;
+  box-shadow:-5px 0px 20px rgba(0,0,0,0.1);
+  transition:.35s; z-index:999;
+}
+.sidebar-cart.open{right:0}
+
+/* HEADER */
+.cart-header{display:flex; justify-content:space-between; align-items:center;}
+.cart-header h3{font-size:18px; font-weight:bold;}
+.closeCart{cursor:pointer; font-size:20px; color:#c9a87c;}
+
+/* ITEM LIST */
+#cartItemsList{list-style:none; padding:0; margin:15px 0; max-height:450px; overflow-y:auto;}
+#cartItemsList li{
+  display:flex; align-items:center;
+  justify-content:space-between; margin-bottom:12px;
+}
+#cartItemsList li img{
+  width:55px; height:65px; object-fit:cover; border-radius:4px;
+}
+.item-info{flex:1; padding:0 10px;font-size:14px;}
+.remove-btn{cursor:pointer;color:#c90000;font-size:18px;}
+
+/* TOTAL + BUTTON */
+.cart-footer{border-top:1px solid #eee; padding-top:15px;}
+.cart-footer p{font-size:16px; font-weight:bold;}
+.btn.checkout-btn{
+  display:block; text-align:center;
+  background:black; color:white;
+  padding:10px; text-decoration:none;
+  border-radius:4px; margin-top:10px;
+  transition:.3s;
+}
+.btn.checkout-btn:hover{background:#c9a87c;}
+
+.footer {
+  padding: 1.5rem 0;
+  text-align: center;
+  background: #f4e2cf;
+  margin-top: 2rem;
+}
+
+.cart{
+  text-align:center;
+  width:300px;
+}
+
+.cart img{
+  width:100%;
+  border-radius:20px;
+}
+
+.cartcontainer .cart{
+  margin:10px;
+}
+
+.cartcontainer .cart{
+  flex:1;
+}
+
+.cartcontainer{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+/* --- About Section --- */
+.about-section {
+  padding: 3rem 2rem;
+  background: var(--color-beige);
+}
+
+.about-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-content img {
+  width: 250px;
+  border-radius: 12px;
+}
+
+.about-text {
+  max-width: 500px;
+  text-align: left;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-inner">
+  <div class="logo">Zahra’s Palette</div>
+
+<nav class="nav">
+    <a href="#top">Home</a>
+
+  <div class="dropdown" id="collectionDropdown">
+  <a href="#" id="collectionLink">Collections ▾</a>
+  <div class="mega">
+    <div class="mega-item">
+      <img src="zahras.jpeg" alt="">
+      <a href="#handpainted">Hand Painted</a>
+    </div>
+    <div class="mega-item">
+      <img src="colections.jpeg" alt="">
+         <a href="#collection">
+              Collections
+         </a>
+          <div class="mega-item">
+      <img src="zp.jpeg" alt="">
+      <a href="#about">About
+        <!-- New Arrivals --></div>
+         
+    </div>
+  </div>
+  <a href="https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==" >Contact</a>
+</div>
+</nav>
+
+<div class="hamburger" onclick="openMenu()"><i class="fa fa-bars"></i></div>
+</div>
+</header>
+
+
+<!-- MOBILE DRAWER -->
+<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<div class="mobile-drawer" id="mobileDrawer">
+<div class="drawer-top">
+<span>Zahra’s Palette</span>
+<i class="fa fa-times" onclick="closeMenu()"></i>
+</div>
+<a href="#top">Home</a>
+<div class="drawer-acc" onclick="toggleDrawerAcc()">Collections <i class="fa fa-chevron-down"></i></div>
+<div class="drawer-panel" id="drawerPanel">
+<a href="#handpainted">Hand Painted</a>
+<a href="#collection">Collections</a>
+<a href="#about">About</a>
+</div>
+<a href="https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+<h1>Hand Painted Dupattas</h1>
+ <div class="buttons">
+     <a href="https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==" target="_blank" class="hero-btn">Shop Now</a>
+      </div>
+</section>
+
+<!-- COLLECTION -->
+<section class="collection"  id="handpainted">
+  <h2>Collections</h2>
+  <div class="collection-container">
+    
+    <!-- PRODUCT GRID -->
+    <div class="grid">
+      <div class="card"><img src="pink1.jpeg"><div class="overlay-buttons"><button class="quick-view">Article 1</button></div><h4>Maroon Pink Floral</h4></div>
+      <div class="card"><img src="pas1.jpeg" height="800" width="652"><div class="overlay-buttons"><button class="quick-view">Article 2</button></div><h4>Pistachio Mint Floral</h4></div>
+      <div class="card"><img src="mus1.jpeg" height="800" width="652"><div class="overlay-buttons"><button class="quick-view">Article 3</button></div><h4>Mustard Floral</h4></div>
+    </div>
+    
+  </div>
+</section>
+
+<section class="product-detail">
+  <div class="product-container">
+
+    <div class="product-images">
+      <img src="pink1.jpeg" class="main-img" id="mainImg1"  title="Pink" >
+      <div class="thumbs">
+        <img src="pink1.jpeg" onclick="changeImg(this,'mainImg1')">
+        <img src="pink2.jpeg" onclick="changeImg(this,'mainImg1')">
+        <img src="pink3.jpeg" onclick="changeImg(this,'mainImg1')">
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h2>Maroon Pink Floral</h2>
+      <p class="price">PKR 5,000</p>
+
+      <div class="accordion-section">
+        <div class="acc-header">Fabric Details ▾</div>
+        <div class="acc-content">Premium hand-painted organza</div>
+
+        <div class="acc-header">Length ▾</div>
+        <div class="acc-content">2.5 meters</div>
+
+        <div class="acc-header">Care Instructions ▾</div>
+        <div class="acc-content">Dry clean only (Protect hand-paint)</div>
+
+        <div class="acc-header">Shipping Policy ▾</div>
+        <div class="acc-content">Delivered within 7-10 days</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="product-detail">
+  <div class="product-container">
+
+    <div class="product-images">
+      <img src="pas1.jpeg" class="main-img" id="mainImg2"  title="Pistachio" >
+      <div class="thumbs">
+        <img src="pas1.jpeg" onclick="changeImg(this,'mainImg2')">
+        <img src="pas2.jpeg" onclick="changeImg(this,'mainImg2')">
+        <img src="pas3.jpeg" onclick="changeImg(this,'mainImg2')">
+      </div>
+    </div>
+
+    <div class="product-info" id="collection">
+      <h2>Pistachio Mint Floral</h2>
+      <p class="price">PKR 4,000</p>
+
+      <div class="accordion-section">
+        <div class="acc-header">Fabric Details ▾</div>
+        <div class="acc-content">Premium hand-painted organza</div>
+
+        <div class="acc-header">Length ▾</div>
+        <div class="acc-content">2.5 meters</div>
+
+        <div class="acc-header">Care Instructions ▾</div>
+        <div class="acc-content">Dry clean only (Protect hand-paint)</div>
+
+        <div class="acc-header">Shipping Policy ▾</div>
+        <div class="acc-content">Delivered within 7-10 days</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="product-detail">
+  <div class="product-container">
+
+    <div class="product-images">
+      <img src="mus1.jpeg" class="main-img" id="mainImg3"  title="Mustard" >
+      <div class="thumbs">
+        <img src="mus1.jpeg" onclick="changeImg(this,'mainImg3')">
+        <img src="mus2.jpeg" onclick="changeImg(this,'mainImg3')">
+        <img src="mus3.jpeg" onclick="changeImg(this,'mainImg3')">
+      </div>
+    </div>
+
+    <div class="product-info">
+      <h2>Mustard Floral</h2>
+      <p class="price">PKR 4,800</p>
+
+      <div class="accordion-section">
+        <div class="acc-header">Fabric Details ▾</div>
+        <div class="acc-content">Premium hand-painted organza</div>
+
+        <div class="acc-header">Length ▾</div>
+        <div class="acc-content">2.5 meters</div>
+
+        <div class="acc-header">Care Instructions ▾</div>
+        <div class="acc-content">Dry clean only (Protect hand-paint)</div>
+
+        <div class="acc-header">Shipping Policy ▾</div>
+        <div class="acc-content">Delivered within 7-10 days</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FLOATING -->
+<div class="float">
+     <!-- Cart -->
+<a href="#" id="cartToggle" title="Cart"><i class="fas fa-shopping-cart"></i></a>
+<!-- <a href="https://wa.me" title="whatsapp"><i class="fab fa-whatsapp"></i></a> -->
+<a href="https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==" title="instagram"><i class="fab fa-instagram"></i></a>
+<a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa fa-arrow-up"></i></a>
+</div>
+
+
+<!-- side cart -->
+ <section class="cartcontainer">
+    <div>
+        <div class="cart">
+  <img src="pink1.jpeg" alt="Maroon Pink Floral"  style="padding: 10px;" width="500px" border-radius="20px"  title="Pink" >
+  <h4 style="padding: 5;">Maroon Pink Floral</h4>
+  <p style="padding: 5;">PKR 5000</p>
+  <button class="add-cart" data-name="Maroon Pink Floral" data-price="5000" data-img="pink1.jpeg" style=" padding: 10px; border-radius:20px">Add to Cart</button>
+</div>
+<br>
+<div class="cart">
+  <img src="pas1.jpeg" alt="Pistachio Mint Floral"  style="  padding: 10px;" width="900px" height="680px"  border-radius="20px"  title="Pistachio" >
+  <h4 style="padding: 5;">Pistachio Mint Floral</h4>
+  <p style="padding: 5;">PKR 4000</p>
+  <button class="add-cart" data-name="Maroon Pink Floral" data-price="4000" data-img="pas1.jpeg" style=" padding: 10px; border-radius:20px"> Add to Cart</button>
+</div>
+<br>
+<div class="cart">
+  <img src="mus1.jpeg" alt="Mustard Floral"   style="  padding: 10px;" width="900px" height="680px"  border-radius="20px" title="Mustard">
+  <h4 style="padding: 5;">Mustard Floral</h4>
+  <p style="padding: 5;">PKR 4850</p>
+  <button class="add-cart" data-name="Mustard Floral" data-price="4800" data-img="mus1.jpeg"  style=" padding: 10px; border-radius:20px"> Add to Cart</button>
+</div>
+</div>  
+ </section>
+
+
+
+<div id="cartOverlay" class="cart-overlay"></div>
+<div id="cartSidebar" class="sidebar-cart">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <span class="closeCart">×</span>
+  </div>
+  <ul id="cartItemsList"></ul> <!-- JS fills this dynamically -->
+  <div class="cart-footer">
+    <p>Total: <span id="cartTotal">PKR 0</span></p>
+    <a href="orders.html" onclick="placeOrder()" class="btn checkout-btn">Place Order</a>
+  <!-- <a href="https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==" class="btn checkout-btn">Checkout</a> -->
+  </div>
+</div>
+
+  <!-- About Muskan -->
+  <section id="custom-orders" class="about-section">
+    <!-- <h2 style="text-align: center;">About Us!</h2> -->
+    <div class="about-content">
+      <img src="zp.jpeg"height="300" width="300">
+      <div class="about-text" id="about">
+          <h2>About Us!</h2>
+          <br>
+        <h3>Artistry & Tradition</h3>
+        <p>Custom Designed Dupattas with Heart & Heritage</p>
+        <p>Welcome to Zahra’s Palette! We crafting each dupatta with love and traditional Pakistani artistry. Every piece is a unique work of art, tailored just for you.</p>
+      </div>
+    </div>
+  </section>
+  
+<br>
+
+<!-- FOOTER -->
+<footer class="footer">
+<!-- <div class="footer-inner"> -->
+    <p>© Zahra's Palette | Hand-Painted Dupattas</p>
+    <p><i style="color: palevioletred" text-align="center">Made with &hearts;</i></p>
+<!-- </div> -->
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+  const collectionLink = document.getElementById("collectionLink");
+  const dropdown = document.querySelector(".mega");
+
+  collectionLink.addEventListener("click", function(e){
+    e.preventDefault();
+    dropdown.classList.toggle("active");
+  });
+
+  // Close when clicking outside
+  document.addEventListener("click", function(e){
+    if(!document.getElementById("collectionDropdown").contains(e.target)){
+      dropdown.classList.remove("active");
+    }
+  });
+
+});
+</script>
+
+<script>
+const collectionLink = document.getElementById('collectionLink');
+const collectionMega = document.querySelector('#collectionDropdown .mega');
+
+// Toggle mega menu on click
+collectionLink.addEventListener('click', function(e){
+  e.preventDefault(); // prevent default link
+  collectionMega.style.display = collectionMega.style.display === 'grid' ? 'none' : 'grid';
+});
+
+// Optional: click outside closes the menu
+document.addEventListener('click', function(e){
+  if(!document.getElementById('collectionDropdown').contains(e.target)){
+    collectionMega.style.display = 'none';
+  }
+});
+</script>
+
+<script>
+function openMenu(){
+ document.getElementById("mobileDrawer").classList.add("open");
+ document.getElementById("overlay").classList.add("show");
+}
+function closeMenu(){
+ document.getElementById("mobileDrawer").classList.remove("open");
+ document.getElementById("overlay").classList.remove("show");
+}
+function toggleDrawerAcc(){
+ let p=document.getElementById("drawerPanel");
+ p.style.display=p.style.display==="block"?"none":"block";
+}
+</script>
+<script>
+const quickButtons = document.querySelectorAll('.quick-view');
+quickButtons.forEach(btn=>{
+  btn.onclick = (e)=>{
+    e.stopPropagation();
+    alert('Welcome to Zahras Palette!'); // Replace with modal later
+  }
+});
+
+// const addCartButtons = document.querySelectorAll('.add-cart');
+// addCartButtons.forEach(btn=>{
+//   btn.onclick = (e)=>{
+//     e.stopPropagation();
+//     alert('Added to Cart!');
+//   }
+// });
+</script>
+<script>
+// Make each filter section collapsible on mobile
+document.querySelectorAll('.filter-section h4').forEach(header=>{
+  header.addEventListener('click',()=>{
+    const panel=header.nextElementSibling;
+    if(panel.style.display==='block'){panel.style.display='none';}
+    else{panel.style.display='block';}
+  });
+});
+</script>
+<script>
+// IMAGE GALLERY
+function changeImg(el){
+ document.getElementById("mainImg").src = el.src;
+}
+
+// ACCORDION
+document.querySelectorAll('.acc-header').forEach(header=>{
+ header.addEventListener('click',()=>{
+  const content = header.nextElementSibling;
+  content.style.display = content.style.display === 'block' ? 'none' : 'block';
+ });
+});
+
+// BUTTONS
+document.querySelectorAll('.add-cart').forEach(btn=>{
+ btn.addEventListener('click',()=>alert('Added to Cart!'));
+});
+document.querySelectorAll('.whatsapp').forEach(btn=>{
+ btn.addEventListener('click',()=>alert('WhatsApp Inquiry!'));
+});
+</script>
+<!-- <script>
+const collectionLink = document.getElementById('collectionLink');
+const collectionMega = document.querySelector('#collectionDropdown .mega');
+
+// Toggle mega menu on click
+collectionLink.addEventListener('click', function(e){
+  e.preventDefault(); // prevent default link
+  collectionMega.style.display = collectionMega.style.display === 'grid' ? 'none' : 'grid';
+});
+
+// Optional: click outside closes the menu
+document.addEventListener('click', function(e){
+  if(!document.getElementById('collectionDropdown').contains(e.target)){
+    collectionMega.style.display = 'none';
+  }
+});
+</script>
+ -->
+
+<script>
+// ------------- CART HELPERS -------------
+function getCart(){return JSON.parse(localStorage.getItem('cart')) || [];}
+function saveCart(cart){localStorage.setItem('cart', JSON.stringify(cart));}
+
+// OPEN / CLOSE
+const cartBtn = document.getElementById('cartToggle');
+const cartSidebar = document.getElementById('cartSidebar');
+const cartOverlay = document.getElementById('cartOverlay');
+const cartClose = document.querySelector('.closeCart');
+
+function openCart(){
+  cartSidebar.classList.add('open');
+  cartOverlay.classList.add('show');
+}
+function closeCart(){
+  cartSidebar.classList.remove('open');
+  cartOverlay.classList.remove('show');
+}
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+// ------------- UPDATE CART UI -------------
+function updateCart(){
+  const cart = getCart();
+  const list = document.getElementById('cartItemsList');
+  let total = 0;
+  list.innerHTML = '';
+
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    list.innerHTML += `
+      <li>
+        <img src="${item.image}">
+        <div class="item-info">
+          <p>${item.name}</p>
+          <p>PKR ${item.price} × ${item.qty}</p>
+        </div>
+        <span class="remove-btn" onclick="removeItem(${index})">×</span>
+      </li>
+    `;
+  });
+  document.getElementById('cartTotal').innerText = total;
+}
+
+// ------------- REMOVE ITEM -------------
+function removeItem(index){
+  let cart = getCart();
+  cart.splice(index,1);
+  saveCart(cart);
+  updateCart();
+}
+
+// ------------- ADD TO CART BUTTONS -------------
+document.querySelectorAll('.add-cart').forEach(btn=>{
+  btn.addEventListener('click', () => {
+    const product = {
+      name: btn.dataset.name,
+      price: parseInt(btn.dataset.price),
+      image: btn.dataset.img,
+      qty: 1
+    };
+    let cart = getCart();
+    cart.push(product);
+    saveCart(cart);
+    updateCart();
+    openCart();
+  });
+});
+
+// INITIALIZE
+updateCart();
+</script>
+
+<script>
+// ---------- Helpers ----------
+function getCart(){ return JSON.parse(localStorage.getItem('cart')) || []; }
+function saveCart(cart){ localStorage.setItem('cart', JSON.stringify(cart)); }
+
+// ---------- Update Sidebar ----------
+function updateCart(){
+  const cart = getCart();
+  const list = document.getElementById('cartItemsList');
+  let total = 0;
+  list.innerHTML = '';
+
+  cart.forEach((item, index) => {
+    total += item.price * item.qty;
+    list.innerHTML += `
+      <li>
+        <img src="${item.image}" alt="${item.name}">
+        <div class="item-info">
+          <p>${item.name}</p>
+          <p>PKR ${item.price} × ${item.qty}</p>
+        </div>
+        <span class="remove-btn" onclick="removeItem(${index})">×</span>
+      </li>
+    `;
+  });
+
+  document.getElementById('cartTotal').innerText = total;
+}
+
+
+// ---------- Remove Item ----------
+function removeItem(index){
+  let cart = getCart();
+  cart.splice(index,1);
+  saveCart(cart);
+  updateCart();
+}
+
+// ---------- Open / Close Sidebar ----------
+// const cartBtn = document.getElementById('cartToggle');
+// const cartSidebar = document.getElementById('cartSidebar');
+// const cartOverlay = document.getElementById('cartOverlay');
+// const cartClose = document.querySelector('.closeCart');
+
+function openCart(){
+  cartSidebar.classList.add('open');
+  cartOverlay.classList.add('show');
+}
+function closeCart(){
+  cartSidebar.classList.remove('open');
+  cartOverlay.classList.remove('show');
+}
+cartBtn.addEventListener('click', openCart);
+cartClose.addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+// ---------- Initialize ----------
+updateCart();
+</script>
+
+
+<script>
+function changeImg(element, mainImgId){
+    document.getElementById(mainImgId).src = element.src;
+}
+</script>
+
+<script>
+document.querySelectorAll(".thumbs img").forEach(img=>{
+    img.addEventListener("click", function(){
+        const mainImg = this.closest(".product-images").querySelector(".main-img");
+        mainImg.src = this.src;
+    });
+});
+</script>
+
+
+
+<script>
+// Place Order
+function placeOrder() {
+  const cart = getCart();
+  if(cart.length === 0){
+    alert("Cart is empty!");
+    return;
+  }
+
+  let orders = JSON.parse(localStorage.getItem("orders")) || [];
+  const newOrder = {
+    id: "ORD-" + Date.now(),
+    date: new Date().toLocaleString(),
+    items: cart
+  };
+  orders.push(newOrder);
+  localStorage.setItem("orders", JSON.stringify(orders));
+
+  // clear cart
+  localStorage.removeItem("cart");
+  updateCart();
+
+  alert("Order Placed Successfully 🎉");
+}
+
+// INITIALIZE
+updateCart();
+</script>
+
+
+</body>
+</html>

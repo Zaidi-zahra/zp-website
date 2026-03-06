@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Zahra's Palette - Orders</title>
+  <style>
+    body{font-family:Arial;padding:30px;}
+    .order{border:1px solid #ccc;padding:15px;margin-bottom:15px;}
+  </style>
+</head>
+<body>
+
+<h1>All Orders</h1>
+
+
+<a id="instagramOrderBtn" target="_blank">
+  <button style="padding:12px 25px;background:#E1306C;color:white;border:none;border-radius:6px;">
+    Order via Instagram
+  </button>
+</a>
+
+<button onclick="clearCart()" style="padding:12px 25px;background:#444;color:white;border:none;border-radius:6px;margin-left:10px;">
+  Clear Cart
+</button>
+
+<br><br>
+
+<div id="orderList"></div>
+<!-- Instagram Button -->
+
+
+<script>
+const orders = JSON.parse(localStorage.getItem("orders")) || [];
+const orderList = document.getElementById("orderList");
+
+if(orders.length === 0){
+  orderList.innerHTML = "<p>No orders yet.</p>";
+} else {
+  orders.forEach(order => {
+    let itemsHTML = "";
+
+    order.items.forEach(item=>{
+      itemsHTML += `<li>${item.name} - PKR ${item.price} × ${item.qty}</li>`;
+    });
+
+    orderList.innerHTML += `
+      <div class="order">
+        <strong>Order ID:</strong> ${order.id}<br>
+        <strong>Date:</strong> ${order.date}
+        <ul>${itemsHTML}</ul>
+      </div>
+    `;
+  });
+}
+</script>
+
+
+<script>
+
+  if(orders.length === 0){
+  orderList.innerHTML = "<p>No orders yet.</p>";
+}
+const instaBtn = document.getElementById("instagramOrderBtn");
+
+instaBtn.addEventListener("click", function(){
+
+  const orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+  if(orders.length === 0){
+    alert("No orders in cart");
+    return;
+  }
+
+  let lastOrder = orders[orders.length - 1];
+
+  let message = "Hello! I want to confirm my order:\n";
+
+  lastOrder.items.forEach(item=>{
+    message += `${item.name} - PKR ${item.price} x ${item.qty}\n`;
+  });
+
+  message += `\nOrder ID: ${lastOrder.id}`;
+
+  // Instagram profile link
+  const instaLink = "https://www.instagram.com/p/DU0ckfzDOxw/?igsh=MTl5bWVmbWY4cG43Zw==";
+
+  instaBtn.href = instaLink;
+});
+
+function clearCart(){
+  if(confirm("Are you sure you want to clear the cart?")){
+    localStorage.removeItem("orders");
+    location.reload();
+  }
+}
+
+</script>
+
+
+</body>
+</html>
